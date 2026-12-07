@@ -1,58 +1,25 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4f0e7">
-<title>MSPH · Focus</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f0e7"><title>MSPH · Focus</title>
 <style>
-:root{color-scheme:light;--ink:#34372d;--muted:#858477;--paper:#f4f0e7;--card:#e9e2d4;--olive:#687052;--line:#d8d0c1}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;padding:22px}
-.shell{width:min(100%,680px);background:#faf8f2;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 14px 45px #3b38251a}
-.kicker{font-size:11px;letter-spacing:.19em;color:var(--muted);font-weight:700}.top{display:flex;justify-content:space-between;align-items:center;gap:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--olive);display:inline-block;margin-right:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,38px);margin:24px 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 30px}
-.mission-label{font-size:11px;letter-spacing:.13em;color:var(--muted);font-weight:700;display:block;margin-bottom:8px}
-input{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:10px;padding:13px 14px;font:inherit;color:var(--ink);outline:none}input:focus{border-color:var(--olive)}
-.clock{font-variant-numeric:tabular-nums;font-size:clamp(76px,17vw,112px);letter-spacing:-.065em;font-weight:300;text-align:center;margin:27px 0 4px;line-height:1}
-.mode{text-align:center;color:var(--olive);font-size:11px;letter-spacing:.2em;font-weight:800;margin:15px 0 24px}
-.progress{height:4px;background:#e8e2d8;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:var(--olive);transition:width .3s}
-.controls{display:flex;justify-content:center;gap:10px;margin:24px 0 18px;flex-wrap:wrap}
-button{border:1px solid var(--line);border-radius:999px;padding:12px 20px;background:transparent;color:var(--ink);font:600 12px inherit;letter-spacing:.04em;cursor:pointer}
-button.primary{background:var(--olive);border-color:var(--olive);color:white;min-width:130px}button:hover{filter:brightness(.96)}button:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
-.presets{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.presets button{font-size:11px;padding:9px 13px;color:var(--muted)}
-.bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:25px;color:var(--muted);font-size:12px;gap:12px}
-.sessions{display:flex;gap:7px}.session{width:8px;height:8px;border-radius:50%;background:#ddd6c8}.session.done{background:var(--olive)}
-@media(max-width:420px){.bottom{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
-<body>
+:root{color-scheme:light;--ink:#34372d;--muted:#858477;--paper:#f4f0e7;--card:#faf8f2;--olive:#687052;--line:#d8d0c1}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:8px}
+.shell{width:100%;min-height:116px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:grid;grid-template-columns:minmax(160px,1.1fr) minmax(105px,.65fr) minmax(220px,1.5fr) auto;align-items:center;gap:18px}
+.brand{min-width:0}.kicker{font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:750}.heading{font:400 19px Georgia,serif;margin:5px 0 2px}.sub{font-size:10px;color:var(--muted);margin:0}
+.timer{text-align:center}.clock{font-variant-numeric:tabular-nums;font-size:42px;letter-spacing:-.06em;font-weight:350;line-height:1}.mode{color:var(--olive);font-size:9px;letter-spacing:.13em;font-weight:800;margin-top:4px}
+.work{min-width:0}.mission-label{font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:750;display:block;margin-bottom:5px}input{width:100%;border:1px solid var(--line);background:#fffdf8;border-radius:8px;padding:8px 10px;font:12px inherit;color:var(--ink);outline:none;min-width:0}input:focus{border-color:var(--olive)}
+.progress{height:3px;background:#e8e2d8;border-radius:9px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:var(--olive);transition:width .3s}.actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}.controls{display:flex;gap:6px}
+button{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:transparent;color:var(--ink);font:650 9px inherit;letter-spacing:.035em;cursor:pointer;white-space:nowrap}button.primary{background:var(--olive);border-color:var(--olive);color:white;min-width:72px}button:hover{filter:brightness(.96)}
+.presets{display:flex;gap:4px}.presets button{font-size:8px;padding:6px 7px;color:var(--muted)}.bottom{display:flex;align-items:center;justify-content:flex-end;gap:7px;color:var(--muted);font-size:9px}.sessions{display:flex;gap:4px}.session{width:6px;height:6px;border-radius:50%;background:#ddd6c8}.session.done{background:var(--olive)}
+@media(max-width:620px){.shell{grid-template-columns:1fr auto;gap:10px;padding:12px}.brand{grid-column:1}.timer{grid-column:2;grid-row:1 / span 2}.work{grid-column:1 / -1}.actions{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}.bottom{justify-content:flex-start}.heading{font-size:17px}}
+</style></head><body>
 <main class="shell">
- <div class="top"><span class="kicker">MSPH · CENTRAL DE GESTÃO</span><span class="kicker"><i class="dot"></i>FOCUS</span></div>
- <h1>Um passo de cada vez.</h1><p class="sub">Organize a atenção. Faça o trabalho acontecer.</p>
- <label class="mission-label" for="mission">MISSÃO DESTA SESSÃO</label>
- <input id="mission" maxlength="120" placeholder="O que merece sua atenção agora?">
- <div class="clock" id="clock" aria-live="off">25:00</div>
- <div class="mode" id="mode">TEMPO DE FOCO</div>
- <div class="progress"><div class="bar" id="bar"></div></div>
- <div class="controls"><button class="primary" id="toggle">INICIAR</button><button id="reset">REINICIAR</button></div>
- <div class="presets"><button data-mode="focus">FOCO 25 MIN</button><button data-mode="short">PAUSA 5 MIN</button><button data-mode="long">PAUSA LONGA 15 MIN</button></div>
- <div class="bottom"><span id="count">0 de 4 sessões concluídas</span><div class="sessions" id="sessions" aria-label="Progresso das sessões"><i class="session"></i><i class="session"></i><i class="session"></i><i class="session"></i></div></div>
+<div class="brand"><span class="kicker">MSPH · FOCUS</span><h1 class="heading">Momento de foco.</h1><p class="sub">Um passo de cada vez.</p></div>
+<div class="timer"><div class="clock" id="clock" aria-live="off">25:00</div><div class="mode" id="mode">FOCO</div></div>
+<div class="work"><label class="mission-label" for="mission">MISSÃO DESTA SESSÃO</label><input id="mission" maxlength="120" placeholder="O que merece sua atenção agora?"><div class="progress"><div class="bar" id="bar"></div></div></div>
+<div class="actions"><div class="controls"><button class="primary" id="toggle">INICIAR</button><button id="reset">REINICIAR</button></div><div class="presets"><button data-mode="focus">25 MIN</button><button data-mode="short">5 MIN</button><button data-mode="long">15 MIN</button></div><div class="bottom"><span id="count">0/4 sessões</span><div class="sessions" id="sessions"><i class="session"></i><i class="session"></i><i class="session"></i><i class="session"></i></div></div></div>
 </main>
 <script>
-(()=> {
- const durations={focus:25*60,short:5*60,long:15*60};
- const labels={focus:"TEMPO DE FOCO",short:"PAUSA CURTA",long:"PAUSA LONGA"};
- let mode="focus",remaining=durations.focus,elapsed=0,completed=0,running=false,interval=null;
- const $=id=>document.getElementById(id),clock=$("clock"),toggle=$("toggle"),bar=$("bar");
- function render(){const m=Math.floor(remaining/60),s=remaining%60;clock.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("mode").textContent=labels[mode];toggle.textContent=running?"PAUSAR":"INICIAR";bar.style.width=(elapsed/durations[mode]*100)+"%";$("count").textContent=completed+" de 4 sessões concluídas";[...$("sessions").children].forEach((el,i)=>el.classList.toggle("done",i<completed));document.title=clock.textContent+" · MSPH Focus";}
- function stop(){running=false;if(interval){clearInterval(interval);interval=null;}render();}
- function choose(next){stop();mode=next;remaining=durations[mode];elapsed=0;render();}
- function tick(){if(remaining>0){remaining--;elapsed++;render();}if(remaining===0){stop();try{const c=new(window.AudioContext||window.webkitAudioContext)();[660,880].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.08,c.currentTime+i*.22);o.start(c.currentTime+i*.22);o.stop(c.currentTime+i*.22+.16);});}catch(e){} if(mode==="focus"){completed=(completed+1)%4;choose(completed===0?"long":"short");}else choose("focus");}}
- toggle.addEventListener("click",()=>{if(running)stop();else{running=true;interval=setInterval(tick,1000);render();}});
- $("reset").addEventListener("click",()=>{stop();remaining=durations[mode];elapsed=0;render();});
- document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.mode)));
- const mission=$("mission");mission.value=localStorage.getItem("msph-focus-mission")||"";mission.addEventListener("input",()=>localStorage.setItem("msph-focus-mission",mission.value));
- render();
-})();
-</script>
-</body></html>
+(()=>{const durations={focus:1500,short:300,long:900},labels={focus:"FOCO",short:"PAUSA",long:"PAUSA LONGA"};let mode="focus",remaining=1500,elapsed=0,completed=0,running=false,interval=null;const $=id=>document.getElementById(id),clock=$("clock"),toggle=$("toggle"),bar=$("bar");function render(){clock.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");$("mode").textContent=labels[mode];toggle.textContent=running?"PAUSAR":"INICIAR";bar.style.width=(elapsed/durations[mode]*100)+"%";$("count").textContent=completed+"/4 sessões";[...$("sessions").children].forEach((el,i)=>el.classList.toggle("done",i<completed));document.title=clock.textContent+" · MSPH Focus"}function stop(){running=false;if(interval){clearInterval(interval);interval=null}render()}function choose(next){stop();mode=next;remaining=durations[mode];elapsed=0;render()}function tick(){if(remaining>0){remaining--;elapsed++;render()}if(remaining===0){stop();try{const c=new(window.AudioContext||window.webkitAudioContext)();[660,880].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.08,c.currentTime+i*.22);o.start(c.currentTime+i*.22);o.stop(c.currentTime+i*.22+.16)})}catch(e){}if(mode==="focus"){completed=(completed+1)%4;choose(completed===0?"long":"short")}else choose("focus")}}toggle.addEventListener("click",()=>{if(running)stop();else{running=true;interval=setInterval(tick,1000);render()}});$("reset").addEventListener("click",()=>{stop();remaining=durations[mode];elapsed=0;render()});document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.mode)));const mission=$("mission");mission.value=localStorage.getItem("msph-focus-mission")||"";mission.addEventListener("input",()=>localStorage.setItem("msph-focus-mission",mission.value));render()})();
+</script></body></html>
